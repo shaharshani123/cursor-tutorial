@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+// Kendo UI theme
+@import '@progress/kendo-theme-default/dist/all.css';
+
+// Base typography
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Design tokens
+$color-primary: #3b82f6; // blue-500
+$color-primary-hover: #2563eb; // blue-600
+$color-accent: #10b981; // emerald-500
+$color-danger: #ef4444; // red-500
+$color-text: #111827; // gray-900
+$radius-md: 10px;
+$radius-lg: 14px;
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+// Mixins
+@mixin button-reset {
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+@mixin elevate($shadow) {
+  box-shadow: $shadow;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+@mixin rounded($radius) {
+  border-radius: $radius;
+}
+
+// Base button styles
+.btn {
+  @include button-reset;
+  @include rounded($radius-md);
+  @include elevate($shadow-sm);
+  padding: 0.6rem 1rem;
+  color: white;
+  background: $color-primary;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.2px;
+
+  &:hover {
+    background: $color-primary-hover;
+    @include elevate($shadow-md);
+  }
+
+  &:active {
+    transform: translateY(0.5px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn--accent {
+  background: $color-accent;
+}
+
+.btn--danger {
+  background: $color-danger;
+}
+
+// Subtle outline variant
+.btn--outline {
+  background: white;
+  color: $color-text;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.18);
+  }
+}
+
+// Rounded-pill utility
+.u-rounded-pill {
+  @include rounded(9999px);
+}
+
+// Modern Kendo Grid styling
+.tasks-grid {
+  // Outer container
+  .k-grid {
+    @include rounded($radius-lg);
+    @include elevate($shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  // Header
+  .k-grid-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #ffffff;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .k-header {
+    background: linear-gradient(180deg, #ffffff, #fafafa);
+    color: #111827;
+    font-weight: 600;
+  }
+
+  // Rows
+  .k-table-row {
+    transition: background-color 120ms ease;
+  }
+
+  // Zebra striping
+  .k-table-row:nth-child(even) {
+    background: #fcfcfd;
+  }
+
+  // Hover state
+  .k-table-row:hover {
+    background: #f5f7ff;
+  }
+
+  // Cell spacing
+  .k-table-td, .k-table-th {
+    padding: 10px 14px;
+  }
+
+  // Toolbar spacing
+  .k-grid-toolbar {
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  // No records message
+  .k-grid-norecords {
+    color: #6b7280;
+  }
+}
+
+

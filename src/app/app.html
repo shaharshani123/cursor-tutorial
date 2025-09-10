@@ -1,0 +1,57 @@
+
+<div class="grid-header">
+  <div class="grid-header__title">
+    <h2>Tasks</h2>
+    <span class="grid-header__count">{{ tasks().length }} total</span>
+  </div>
+  <div class="grid-header__actions">
+    <kendo-textbox
+      class="grid-search"
+      [clearButton]="true"
+      placeholder="Search tasks..."
+      (valueChange)="onSearchChange($event)"
+    ></kendo-textbox>
+    <button class="btn btn-primary" (click)="onAddTask()">Add Task</button>
+  </div>
+  <div class="grid-header__filters" *ngIf="activeFilter() as filterText">
+    <span>Filtered by: "{{ filterText }}"</span>
+    <button class="link" (click)="clearSearch()">Clear</button>
+  </div>
+</div>
+
+<kendo-grid class="tasks-grid" [kendoGridBinding]="viewData()" [height]="520" [columnMenu]="true" [sortable]="true" [pageable]="true" [pageSize]="10">
+  <kendo-grid-column field="id" title="ID" [width]="80"></kendo-grid-column>
+  <kendo-grid-column field="title" title="Title" [width]="220"></kendo-grid-column>
+  <kendo-grid-column field="description" title="Description" [width]="280"></kendo-grid-column>
+  <kendo-grid-column field="completed" title="Status" [width]="160">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <span class="status-chip" [class.status-chip--done]="dataItem.completed" [class.status-chip--open]="!dataItem.completed">
+        {{ dataItem.completed ? 'Done' : 'Open' }}
+      </span>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column title="Actions" [width]="260">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <button class="btn btn-secondary" (click)="toggleComplete(dataItem.id)">{{ dataItem.completed ? 'Mark Open' : 'Mark Done' }}</button>
+      <button class="btn" (click)="onEditTask(dataItem.id)">Edit</button>
+      <button class="btn btn-danger" (click)="removeTask(dataItem.id)">Delete</button>
+    </ng-template>
+  </kendo-grid-column>
+  <ng-template kendoGridNoRecordsTemplate>
+    No tasks
+  </ng-template>
+  <kendo-grid-messages noRecords="No tasks"></kendo-grid-messages>
+  <kendo-grid-toolbar>
+    <span>Total: {{ viewData().length }} (showing {{ pagedCount() }} of {{ filteredCount() }})</span>
+  </kendo-grid-toolbar>
+</kendo-grid>
+
+<app-task-dialog
+  [opened]="isAddDialogOpen()"
+  [editingTask]="editingTask()"
+  [priorityOptions]="priorityOptions"
+  (cancelled)="onAddDialogClose()"
+  (submitted)="onTaskDialogSubmitted($event)"
+></app-task-dialog>
+
+

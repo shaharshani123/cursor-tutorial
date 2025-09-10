@@ -1,0 +1,50 @@
+<kendo-dialog *ngIf="opened" (close)="onClose()" [minWidth]="560" [width]="720">
+  <kendo-dialog-titlebar>
+    {{ isEditing() ? 'Edit Task' : 'Create Task' }}
+  </kendo-dialog-titlebar>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form task-form--grid">
+    <div class="form-col">
+      <div class="form-row">
+        <label for="title">Title<span aria-hidden="true">*</span></label>
+        <input kendoTextBox id="title" formControlName="title" placeholder="Enter title" />
+        <div class="error" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+          Title is required (min 2 characters)
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="description">Description</label>
+        <textarea kendoTextArea id="description" formControlName="description" rows="5" placeholder="Describe the task..."></textarea>
+        <div class="helper">Max 500, {{ descriptionCharsLeft }} left</div>
+      </div>
+    </div>
+
+    <div class="form-col">
+      <div class="form-row">
+        <label for="dueDate">Due date</label>
+        <kendo-datepicker id="dueDate" formControlName="dueDate"></kendo-datepicker>
+      </div>
+
+      <div class="form-row">
+        <label for="priority">Priority</label>
+        <kendo-dropdownlist id="priority" formControlName="priority" [data]="priorityOptions"></kendo-dropdownlist>
+      </div>
+
+      <div class="form-row">
+        <label for="assignee">Assignee</label>
+        <kendo-combobox id="assignee" formControlName="assignee" [data]="['You','Alice','Bob','Charlie']" [allowCustom]="true" placeholder="Select or type a name"></kendo-combobox>
+      </div>
+
+      <div class="form-row form-row--inline">
+        <label for="completed">Completed</label>
+        <input type="checkbox" id="completed" formControlName="completed" />
+      </div>
+    </div>
+  </form>
+
+  <kendo-dialog-actions>
+    <button class="btn" (click)="onClose()" type="button">Cancel</button>
+    <button class="btn btn-primary" (click)="onSubmit()" [disabled]="form.invalid" type="button">{{ isEditing() ? 'Save' : 'Create' }}</button>
+  </kendo-dialog-actions>
+</kendo-dialog>
